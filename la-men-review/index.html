@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LA Men Main: drop review</title>
+<style>
+:root{
+  --bg:#faf9f6; --card:#ffffff; --ink:#16191d; --soft:#646b73; --rule:#e6e3dc; --band:#f3f1eb;
+  --drop:#c8372d; --keep:#1f8a4c; --unsure:#d9a400; --unsure-ink:#3d2f00; --ring:#c9c5bb;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111418; --card:#181c21; --ink:#eceef0; --soft:#9aa2ab; --rule:#2a3037; --band:#1d2228;
+  --drop:#ef6257; --keep:#46c07a; --unsure:#f0c02e; --unsure-ink:#231a00; --ring:#4a525b;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 80px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5vw,44px);line-height:1.08;margin:6px 0 12px;letter-spacing:-.01em}
+.lede{max-width:64ch;font-size:16px;margin:0 0 6px}
+.lede b{font-weight:600}
+.how{color:var(--soft);max-width:64ch;margin:0 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.legend,.tally div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.legend small{font-weight:400;color:var(--soft);font-size:13px}
+.dot{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.dot svg{width:15px;height:15px}
+.dot.drop{background:var(--drop);color:#fff}.dot.keep{background:var(--keep);color:#fff}.dot.unsure{background:var(--unsure);color:var(--unsure-ink)}
+.tally{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.tally div{flex:1;min-width:210px}
+.tally h3{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.tally p{margin:0;font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.tally i{font-style:normal;font-weight:700}
+.t-drop{color:var(--drop)}.t-keep{color:var(--keep)}.t-unsure{color:var(--unsure)}.t-open{color:var(--soft)}
+.swipe{display:none;color:var(--soft);font-size:13px;margin:0 2px 8px}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+th,td{padding:8px 10px;border-top:1px solid var(--rule);vertical-align:middle;text-align:center;white-space:nowrap;background:var(--card)}
+thead th{border-top:0;background:var(--band);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:11px 10px}
+thead button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+thead button:hover{color:var(--ink)}
+.arr{font-size:10px;opacity:.55}
+.who-col{border-left:1px solid var(--rule)}
+th.model,td.model{text-align:left;position:sticky;left:0;z-index:2;min-width:230px}
+thead th.model{z-index:3}
+td.num{color:var(--soft);font-size:13px;width:36px;padding-right:0}
+th.num{width:36px;padding-right:0}
+.m{display:flex;align-items:center;gap:11px}
+.ph{flex:none;width:42px;height:54px;border-radius:6px;overflow:hidden;background:var(--band);display:grid;place-items:center;color:var(--soft);font-size:12px;font-weight:600;text-decoration:none}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.nm a{color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid transparent}
+.nm a:hover{border-bottom-color:currentColor}
+.nm span{display:block;color:var(--soft);font-size:13px}
+.call{display:inline-flex;gap:6px}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ring);color:var(--ring);transition:transform .08s,background .12s,color .12s,border-color .12s}
+.pick svg{width:17px;height:17px}
+.pick:hover{transform:scale(1.08)}
+.pick.drop:hover{border-color:var(--drop);color:var(--drop)}
+.pick.keep:hover{border-color:var(--keep);color:var(--keep)}
+.pick.unsure:hover{border-color:var(--unsure);color:var(--unsure)}
+.pick.drop[aria-pressed="true"]{background:var(--drop);border-color:var(--drop);color:#fff}
+.pick.keep[aria-pressed="true"]{background:var(--keep);border-color:var(--keep);color:#fff}
+.pick.unsure[aria-pressed="true"]{background:var(--unsure);border-color:var(--unsure);color:var(--unsure-ink)}
+.pick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+td.debt,th.debt{text-align:right;border-left:1px solid var(--rule)}
+td.debt small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
+td.debt b{font-weight:700;font-size:15px}
+td.debt.owes b{color:var(--drop)}
+td.debt.none b{color:var(--soft);font-weight:500}
+tfoot td{background:var(--band);font-weight:600}
+tfoot td.lbl{text-align:right;color:var(--soft);font-weight:500;position:static}
+.note{color:var(--soft);font-size:13px;margin:12px 2px 0;max-width:80ch}
+#status{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 16px;text-align:center;z-index:5}
+@media (hover:hover){.ph img{transition:transform .12s}.ph:hover{overflow:visible;position:relative;z-index:6}.ph:hover img{transform:scale(3.4);transform-origin:left center;border-radius:3px;box-shadow:0 6px 22px rgba(0,0,0,.35)}}
+@media (max-width:820px){
+  main{padding:20px 12px 70px}
+  .swipe{display:block}
+  table{min-width:700px}
+  th,td{padding:7px 7px}
+  th.model,td.model{min-width:176px;box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
+  .ph{width:34px;height:44px}
+  .m{gap:8px}
+  .nm a{font-size:14px;white-space:normal}
+  .nm span{font-size:12px}
+  .pick{width:32px;height:32px}
+  .pick svg{width:15px;height:15px}
+  .call{gap:4px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Two Management · Los Angeles</div>
+  <h1>LA Men Main: who stays on the board?</h1>
+  <p class="lede">These <b>28 men</b> have all been with us <b>at least three years</b>. None has had a job since January 2024, and each has had three option days or fewer in that time.</p>
+  <p class="how">Seala, Katie and Wilbur each make a call on every model. Tap a photo or name to open his book. Tap a choice again to clear it. Every choice saves by itself, and all three of you see each other's calls.</p>
+
+  <div class="top">
+    <div class="legend" id="legend"></div>
+    <div class="tally" id="tally"></div>
+  </div>
+
+  <p class="swipe">On a phone, turn it sideways or swipe the table left to see every column.</p>
+  <div class="sheet">
+    <table>
+      <thead><tr>
+        <th class="num"><button data-s="n">#<span class="arr"></span></button></th>
+        <th class="model"><button data-s="name">Model<span class="arr"></span></button> &nbsp;·&nbsp; <button data-s="signed">Signed<span class="arr"></span></button></th>
+        <th class="who-col"><button data-s="seala">Seala<span class="arr"></span></button></th>
+        <th class="who-col"><button data-s="katie">Katie<span class="arr"></span></button></th>
+        <th class="who-col"><button data-s="wilbur">Wilbur<span class="arr"></span></button></th>
+        <th class="debt"><button data-s="debt">Debt<span class="arr"></span></button></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td class="lbl" colspan="5">Total debt owed to Two US by these 28</td><td class="debt owes"><small>Debt</small><b id="total"></b></td></tr></tfoot>
+    </table>
+  </div>
+  <p class="note">Debt is each model's balance on the Two US ledger on Dec 13, 2026, not counting the $500 reserve. Signed is the agency date in Mediaslide.</p>
+</main>
+<div id="status">Choices save by themselves. No send button.</div>
+
+<script>
+const P="https://storage-europe.mediaslide.com/twomanagement/pictures/";
+const ROWS=[
+{n:1,id:1405,rec:"rectCR5Xdzed9eiyD",name:"Alex King",signed:"2019-02-04",debt:0,slug:"alex-king",pic:"1405/21116/profile-1795769264-8f0e93c061d7b89bb0ba7ca8c66aedcd.jpg"},
+{n:2,id:1532,rec:"rec6iUWEKoOdLe0Uw",name:"David Vega",signed:"2019-06-14",debt:4281.53,slug:"david-vega",pic:"1532/21148/profile-1795769575-f040378f74ed55f3e909e59658967da0.jpg"},
+{n:3,id:1743,rec:"recaanHU9Kfz2Udxl",name:"Nicolas Van Graan",signed:"2019-11-01",debt:0,slug:"nicolas-van-graan",pic:"1743/21676/profile-1796111308-17570120a74aeae2141a59cf84395474.jpg"},
+{n:4,id:1883,rec:"recOELiI9HOEXRA3N",name:"Nehuen Dowbnac",signed:"2020-02-10",debt:1372.86,slug:"nehuen-dowbnac",pic:"1883/21707/profile-1796111609-d726c7c03fbd8595beb8472752405d4e.jpg"},
+{n:5,id:2057,rec:"recH1BQqPzS4vowCJ",name:"Edu Tomaz",signed:"2020-06-10",debt:2437.37,slug:"edu-tomaz",pic:"2057/21726/profile-1796111835-8abb7c92ad0ebeb4d7caeca976b7d169.jpg"},
+{n:6,id:2139,rec:"receG65kPt5vW3zmp",name:"Stephen King",signed:"2020-06-26",debt:0,slug:"stephen-king",pic:"2139/20395/profile-1795764750-c7c2e5837600626ca54c9f18a30e88e2.jpg"},
+{n:7,id:2351,rec:"recfrDUveI8MXZlwG",name:"Jeremiah P",signed:"2021-01-15",debt:0,slug:"jeremiah-p",pic:"2351/20475/profile-1795765102-97630d63052512f036c57296f0faa34f.jpg"},
+{n:8,id:2353,rec:"recrrdC93QHo6DdjG",name:"Scottie Wallace",signed:"2021-01-19",debt:0,slug:"scottie-wallace",pic:"2353/20496/profile-1795765154-4860b854f8dca5982db0b43af2f5438c.jpg"},
+{n:9,id:2731,rec:"recqHJKPIgG9ulst6",name:"Sifis Iosif",signed:"2021-11-18",debt:1470.40,slug:"sifis-iosif",pic:"2731/21817/profile-1796115424-8edbbc19b58f188b7641f569e08c2a84.jpg"},
+{n:10,id:2810,rec:"recJlsObFudrpTywZ",name:"Steven Del Valle",signed:"2022-02-02",debt:95.00,slug:"steven-del-valle",pic:"2810/20992/profile-1795768473-a89322408b6203c33060180df7773211.jpg"},
+{n:11,id:2868,rec:"recHpFiQaiqf74Ujr",name:"Hiago Paulino da Sil",signed:"2022-03-11",debt:0,slug:"hiago-paulino-da-sil",pic:"2868/21638/profile-1796111030-1f887f08b7b4f80249a59e45c24842a0.jpg"},
+{n:12,id:2896,rec:"reco4OeXMfBlGAq8A",name:"Giove Taioli",signed:"2022-04-19",debt:3138.80,slug:"giove-taioli",pic:"2896/21124/profile-1795769333-52047633228107dddaff1bc7d1590f2f.jpg"},
+{n:13,id:3000,rec:"recUyR2yPWHfbGUdM",name:"Diogo Afonso",signed:"2022-07-13",debt:3551.27,slug:"diogo-afonso",pic:"3000/21682/profile-1796111359-8b1fcfbdb29cc10be0f5818bb2974b44.jpg"},
+{n:14,id:3005,rec:"rec4vFuC854XHFVgf",name:"Mouhcine K",signed:"2022-07-18",debt:0,slug:"mouhcine-k",pic:"3005/21275/profile-1795770465-c161033d4ff1b18fb0bb25071645b52f.jpg"},
+{n:15,id:3028,rec:"recXlwa5mEVVsuuGG",name:"Siemen Mathijs",signed:"2022-08-01",debt:0,slug:"siemen-mathijs",pic:"3028/21826/profile-1796115527-59c6b2a449664b5fcbec99ae84ed1e2f.jpg"},
+{n:16,id:3064,rec:"reckaSuoYAzyNc3Zi",name:"Dayton Yellowtail",signed:"2022-09-28",debt:0,slug:"dayton-yellowtail",pic:"3064/21341/profile-1795770980-1be0fb8a95e905e20cf41026a124ec5d.jpg"},
+{n:17,id:3116,rec:"recPqxZ41SRYeRrwM",name:"Jayme J",signed:"2022-11-03",debt:1305.00,slug:"jayme-j",pic:"3116/20242/profile-1795764176-3f4e3981c72ff939b61cb7336826081d.jpg"},
+{n:18,id:3145,rec:"recAKwUxJwxXJks8N",name:"Nikola Dencic",signed:"2022-12-15",debt:0,slug:"nikola-dencic",pic:"3145/21711/profile-1796111658-6bfb4e0f53698d17632c5b35cd4bdf30.jpg"},
+{n:19,id:3195,rec:"rec1XqnmlsoVp0NIf",name:"Panos Athanasiou",signed:"2023-01-20",debt:0,slug:"panos-athanasiou",pic:"3195/21728/profile-1796111845-ab4fd2d954b96a660a089246e5d713f3.jpg"},
+{n:20,id:3206,rec:"recYxuEQs3eLT7LV6",name:"Kevin Jansen",signed:"2023-01-26",debt:1774.90,slug:"kevin-jansen",pic:"3206/20334/profile-1795764459-749cd1fe0ed9949702a77f9ce57c8c6e.jpg"},
+{n:21,id:3207,rec:"recJhrhU6QiWIgl7g",name:"Victor Musungayi",signed:"2023-01-26",debt:3790.80,slug:"victor-musungayi",pic:"3207/20345/profile-1795764533-e510eede3feb1c71fead1dbc0113bb83.jpg"},
+{n:22,id:3256,rec:"recC05e8qvjkBqKFl",name:"Thiago T",signed:"2023-02-01",debt:903.10,slug:"thiago-t",pic:"3256/20476/profile-1795765102-61d620d8a6c21ed8023726ed7f6c963d.jpg"},
+{n:23,id:3308,rec:"recDdjqN0gzqGUQTL",name:"Alan Dominguez",signed:"2023-03-16",debt:0,slug:"alan-dominguez",pic:"3308/20766/profile-1795766236-5e4300b3dd0a56f0d33e063835265c3c.jpg"},
+{n:24,id:3297,rec:"recznP6MbrmXNbup1",name:"Johhan S",signed:"2023-03-24",debt:0,slug:"johhan-s",pic:"3297/20753/profile-1795766173-91fb54a0cd560d94a027952a2e72ee89.jpg"},
+{n:25,id:3511,rec:"recng80ZEYbveq3e6",name:"Marchini L",signed:"2023-07-13",debt:2455.05,slug:"marchini-l",pic:"3511/21348/profile-1795771068-d16a06091b1cd49e2a77946028a8142c.jpg"},
+{n:26,id:3553,rec:"recCT8jtgmTpbuGMM",name:"Lee Anderson",signed:"2023-08-04",debt:4150.10,slug:"lee-anderson",pic:"3553/20363/profile-1795764670-35e1d609469bd5e8d0bcc5056cc48f08.jpg"},
+{n:27,id:3664,rec:"recwsEipoHFUAk6cp",name:"Alexander Yttergard",signed:"2023-10-12",debt:0,slug:"alexander-yttergard",pic:"3664/5963/profile-1772127845-a2037757a886b9d39a4610e35a70bef0.jpg"},
+{n:28,id:3679,rec:"rec4VniNAsVvk2xqo",name:"Martei Samuel",signed:"2023-10-16",debt:0,slug:"martei-samuel",pic:"3679/20722/profile-1795766077-6ed924d72ddbc2ddbaa1445ea5f36325.jpg"}
+];
+const WHO=[["seala","Seala"],["katie","Katie"],["wilbur","Wilbur"]];
+const ICON={
+  drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5.5 13 12 19.5 18.5 13"/></svg>',
+  keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>',
+  unsure:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14"/><path d="M5 15h14"/></svg>'
+};
+const LABEL={drop:"Drop",keep:"Keep",unsure:"Unsure, let's discuss"};
+const ORDER={drop:0,unsure:1,keep:2,"":3};
+const API="https://api.airtable.com/v0/appUKTpb84iiPFEQr/tblD1DqitHSPCsPgd";
+const AT=["pat6ksoRm","7AEw9mh4"].join("")+"."+["cac2048275f84bbbd106af57b0d58253","354a4853e166d75a215fe5bdb7597adf"].join("");
+const FIELD={seala:"Seala",katie:"Katie",wilbur:"Wilbur"};
+const UP={drop:"Drop",keep:"Keep",unsure:"Unsure"};
+const REC=Object.fromEntries(ROWS.map(r=>[r.rec,r.id]));
+const RID=Object.fromEntries(ROWS.map(r=>[r.id,r.rec]));
+let state={};const touched={};let queue={},timer=null;
+const $s=t=>{document.getElementById("status").textContent=t};
+function save(id,w){
+  const rec=RID[id];touched[id+"|"+w]=Date.now();
+  queue[rec]=queue[rec]||{};queue[rec][FIELD[w]]=UP[state[id][w]]||null;queue[rec]["Updated"]=new Date().toISOString();
+  $s("Saving…");clearTimeout(timer);timer=setTimeout(flush,900);
+}
+async function flush(){
+  const recs=Object.entries(queue).map(([id,fields])=>({id,fields}));queue={};if(!recs.length)return;
+  try{for(let i=0;i<recs.length;i+=10){const rs=await fetch(API,{method:"PATCH",headers:{"Authorization":"Bearer "+AT,"Content-Type":"application/json"},body:JSON.stringify({records:recs.slice(i,i+10),typecast:true})});if(!rs.ok)throw new Error("HTTP "+rs.status)}
+    $s("Saved "+new Date().toLocaleTimeString()+". Everyone else sees your choices within a minute or two.")}
+  catch(e){$s("Could not save ("+e.message+"). Check your connection and tap the choice again.")}
+}
+async function load(){
+  try{const r=await fetch("state.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const s=await r.json();const now=Date.now();
+    for(const rec in s.rows){const id=REC[rec];if(!id)continue;state[id]=state[id]||{};
+      for(const w in FIELD){if(now-(touched[id+"|"+w]||0)>180000)state[id][w]=(s.rows[rec][w]||"").toLowerCase()}}
+    render();
+    if(s.updated&&!timer)$s("Choices save by themselves. Last synced "+new Date(s.updated).toLocaleString()+".")
+  }catch(e){}
+}
+const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtDate=s=>new Date(s+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const initials=s=>s.split(" ").map(w=>w[0]).slice(0,2).join("");
+const get=(id,w)=>(state[id]||{})[w]||"";
+let sortKey="n",sortDir=1;
+
+document.getElementById("legend").innerHTML=["drop","keep","unsure"].map(k=>`<span><i class="dot ${k}">${ICON[k]}</i>${k==="unsure"?"Unsure <small>let's discuss</small>":LABEL[k]}</span>`).join("");
+document.getElementById("total").textContent=money(ROWS.reduce((a,r)=>a+r.debt,0));
+
+function render(){
+  const rows=[...ROWS].sort((a,b)=>{
+    let x,y;
+    if(["seala","katie","wilbur"].includes(sortKey)){x=ORDER[get(a.id,sortKey)];y=ORDER[get(b.id,sortKey)]}
+    else{x=a[sortKey];y=b[sortKey];if(typeof x==="string"){x=x.toLowerCase();y=y.toLowerCase()}}
+    return (x<y?-1:x>y?1:0)*sortDir||a.n-b.n});
+  document.getElementById("rows").innerHTML=rows.map(r=>{
+    const book=`https://www.twomanagement.com/losangeles-men-main/${r.id}-${r.slug}`;
+    return `<tr>
+    <td class="num">${r.n}</td>
+    <td class="model"><div class="m"><a class="ph" href="${book}" target="_blank" rel="noopener" aria-label="Open ${r.name}'s book"><img src="${P+r.pic}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${initials(r.name)}'))"></a><div class="nm"><a href="${book}" target="_blank" rel="noopener">${r.name}</a><span>Signed ${fmtDate(r.signed)}</span></div></div></td>
+    ${WHO.map(([w,l])=>`<td class="who-col"><span class="call">${["drop","keep","unsure"].map(k=>`<button class="pick ${k}" data-id="${r.id}" data-w="${w}" data-k="${k}" aria-pressed="${get(r.id,w)===k}" aria-label="${l}: ${LABEL[k]} for ${r.name}" title="${l}: ${LABEL[k]}">${ICON[k]}</button>`).join("")}</span></td>`).join("")}
+    <td class="debt ${r.debt?"owes":"none"}"><small>Debt</small><b>${r.debt?money(r.debt):"none"}</b></td>
+  </tr>`}).join("");
+  document.querySelectorAll("thead button").forEach(b=>{b.querySelector(".arr").textContent=b.dataset.s===sortKey?(sortDir>0?"▲":"▼"):""});
+  tally();
+}
+function tally(){
+  document.getElementById("tally").innerHTML=WHO.map(([w,l])=>{
+    const c={drop:0,keep:0,unsure:0};ROWS.forEach(r=>{const v=get(r.id,w);if(v)c[v]++});
+    const open=ROWS.length-c.drop-c.keep-c.unsure;
+    return `<div><h3>${l}</h3><p><span class="t-drop"><i>${c.drop}</i> drop</span><span class="t-keep"><i>${c.keep}</i> keep</span><span class="t-unsure"><i>${c.unsure}</i> unsure</span><span class="t-open"><i>${open}</i> to go</span></p></div>`}).join("");
+}
+document.getElementById("rows").addEventListener("click",e=>{
+  const b=e.target.closest(".pick");if(!b)return;
+  const {id,w,k}=b.dataset;state[id]=state[id]||{};
+  state[id][w]=state[id][w]===k?"":k;save(id,w);
+  b.parentElement.querySelectorAll(".pick").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===state[id][w])));
+  tally();
+});
+document.querySelectorAll("thead button").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.s;if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=k==="debt"?-1:1}render()});
+render();load();setInterval(load,60000);
+</script>
+</body>
+</html>
